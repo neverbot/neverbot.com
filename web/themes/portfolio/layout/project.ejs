@@ -2,10 +2,10 @@
   <% if (page.logo) { %>
     <p class="project-logo">
       <% if (page.logo_dark) { %>
-        <img class="project-logo-light" src="<%- url_for('/images/logos/' + page.logo) %>" alt="" loading="lazy">
-        <img class="project-logo-dark" src="<%- url_for('/images/logos/' + page.logo_dark) %>" alt="" loading="lazy">
+        <img class="project-logo-light" src="<%- url_for('/images/logos/' + page.logo) %>" <%- image_dimensions('/images/logos/' + page.logo) %> alt="" loading="lazy">
+        <img class="project-logo-dark" src="<%- url_for('/images/logos/' + page.logo_dark) %>" <%- image_dimensions('/images/logos/' + page.logo_dark) %> alt="" loading="lazy">
       <% } else { %>
-        <img class="project-logo-light" src="<%- url_for('/images/logos/' + page.logo) %>" alt="">
+        <img class="project-logo-light" src="<%- url_for('/images/logos/' + page.logo) %>" <%- image_dimensions('/images/logos/' + page.logo) %> alt="">
       <% } %>
     </p>
   <% } %>
