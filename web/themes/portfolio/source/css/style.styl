@@ -712,7 +712,9 @@ code
     padding var(--space-8) 0 var(--space-7)
 
   .project-body
-    grid-template-columns 1fr
+    // minmax(0, ...) so a long code block scrolls inside its box instead of
+    // widening the column past the screen
+    grid-template-columns minmax(0, 1fr)
     gap var(--space-5)
 
   .project-aside
