@@ -63,6 +63,8 @@
         at++;
         var pad = n < 10 ? '0' + n : String(n);
         var next = new Image();
+        next.sizes = image.sizes;
+        next.srcset = base + pad + '.webp 320w, ' + base + pad + '@2x.webp 640w';
         next.onload = function () {
           image.style.opacity = '0';
           setTimeout(function () {
