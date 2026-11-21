@@ -558,6 +558,17 @@ code
     .string
       color var(--text)
 
+// Links in the prose of projects and pages are underlined: in dark mode the
+// amber is too close to the text colour for the colour alone to mark them
+:is(.project-content, .page-content) :is(p, li) a:not(:has(> img))
+  text-decoration underline
+  text-decoration-thickness 1px
+  text-underline-offset 3px
+  text-decoration-color unquote('color-mix(in oklch, var(--accent) 45%, transparent)')
+
+  &:hover
+    text-decoration-color var(--accent)
+
 // Plain pages
 .page
   padding-bottom var(--space-9)
